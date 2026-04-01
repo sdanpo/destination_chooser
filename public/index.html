@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Family Voyage Planner — April 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ── RESET & VARS ─────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:       #080e1c;
+  --surface:  #111827;
+  --card:     rgba(255,255,255,0.04);
+  --border:   rgba(255,255,255,0.08);
+  --amber:    #f5a623;
+  --amber2:   #ffcc70;
+  --terra:    #e07a5f;
+  --teal:     #4ecdc4;
+  --cream:    #f0ead6;
+  --muted:    #8892a4;
+  --green:    #52c788;
+  --red:      #f87171;
+  --r:        14px;
+  --shadow:   0 8px 32px rgba(0,0,0,0.5);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'Nunito',sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;line-height:1.25}
+
+/* ── SCROLLBAR ────────────────────────────────────────────────── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--amber);border-radius:3px}
+
+/* ── HERO ─────────────────────────────────────────────────────── */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:2rem;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(245,166,35,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 10% 50%, rgba(78,205,196,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 60% at 90% 80%, rgba(224,122,95,0.1) 0%, transparent 50%),
+    var(--bg);
+}
+.stars{position:absolute;inset:0;pointer-events:none}
+.star{
+  position:absolute;
+  border-radius:50%;
+  background:#fff;
+  animation:twinkle var(--d,3s) infinite ease-in-out var(--delay,0s);
+}
+@keyframes twinkle{0%,100%{opacity:0.2;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(245,166,35,0.15);
+  border:1px solid rgba(245,166,35,0.35);
+  border-radius:50px;
+  padding:.4rem 1.2rem;
+  font-size:.8rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--amber);
+  margin-bottom:1.5rem;
+  animation:fadeUp .8s ease both;
+}
+.hero h1{
+  font-size:clamp(3rem,8vw,7rem);
+  font-weight:700;
+  background:linear-gradient(135deg,var(--cream) 0%,var(--amber2) 50%,var(--terra) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1.05;
+  margin-bottom:1rem;
+  animation:fadeUp .8s .1s ease both;
+}
+.hero p{
+  font-size:1.2rem;
+  color:var(--muted);
+  max-width:580px;
+  margin:0 auto 2.5rem;
+  animation:fadeUp .8s .2s ease both;
+}
+.hero-stats{
+  display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;
+  margin-bottom:3rem;
+  animation:fadeUp .8s .3s ease both;
+}
+.hero-stat{text-align:center}
+.hero-stat .num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem;font-weight:700;
+  color:var(--amber);
+  display:block;
+}
+.hero-stat .lbl{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.scroll-down{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;
+  animation:bob 2s infinite ease-in-out;cursor:pointer;
+}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+.scroll-down svg{width:20px;height:20px;fill:currentColor}
+
+/* ── CONTROLS ─────────────────────────────────────────────────── */
+#main{padding:3rem 1.5rem 6rem;max-width:1400px;margin:0 auto}
+.section-label{
+  font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--amber);font-weight:700;margin-bottom:.5rem;
+}
+.section-title{
+  font-size:clamp(1.8rem,3vw,2.8rem);font-weight:700;
+  margin-bottom:2rem;
+}
+
+.controls{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:1.5rem;
+  margin-bottom:2.5rem;
+  display:flex;flex-wrap:wrap;gap:1rem;align-items:center;
+}
+.filter-group{display:flex;flex-wrap:wrap;gap:.5rem;flex:1}
+.filter-btn{
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:50px;
+  padding:.45rem 1rem;
+  color:var(--muted);
+  font-family:'Nunito',sans-serif;
+  font-size:.8rem;font-weight:600;
+  cursor:pointer;transition:all .2s;
+  white-space:nowrap;
+}
+.filter-btn:hover{border-color:var(--amber);color:var(--amber)}
+.filter-btn.active{background:var(--amber);border-color:var(--amber);color:#000}
+.search-box{
+  position:relative;flex:1;min-width:220px;
+}
+.search-box input{
+  width:100%;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  border-radius:50px;
+  padding:.55rem 1rem .55rem 2.5rem;
+  color:var(--cream);
+  font-family:'Nunito',sans-serif;
+  font-size:.85rem;
+  outline:none;transition:.2s;
+}
+.search-box input:focus{border-color:var(--amber)}
+.search-box input::placeholder{color:var(--muted)}
+.search-box svg{position:absolute;left:.8rem;top:50%;transform:translateY(-50%);width:16px;height:16px;fill:var(--muted)}
+
+.results-info{font-size:.8rem;color:var(--muted);margin-bottom:1.5rem}
+.results-info span{color:var(--amber);font-weight:700}
+
+/* ── DESTINATION GRID ─────────────────────────────────────────── */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:1.5rem;
+}
+
+.dest-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s;
+  position:relative;
+}
+.dest-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 50px rgba(0,0,0,0.6), 0 0 0 1px var(--amber);
+  border-color:var(--amber);
+}
+.dest-card:hover .card-img{transform:scale(1.06)}
+.card-img-wrap{height:200px;overflow:hidden;position:relative}
+.card-img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .5s ease;
+  background:var(--surface);
+}
+.card-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(8,14,28,0.9) 0%, rgba(8,14,28,0.3) 60%, transparent 100%);
+}
+.card-cat-badge{
+  position:absolute;top:.75rem;left:.75rem;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(8px);
+  border:1px solid var(--border);
+  border-radius:50px;
+  padding:.3rem .8rem;
+  font-size:.68rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+}
+.card-price-badge{
+  position:absolute;top:.75rem;right:.75rem;
+  border-radius:50px;
+  padding:.3rem .8rem;
+  font-size:.75rem;font-weight:700;
+  font-family:'Cormorant Garamond',serif;
+  font-size:.95rem;
+}
+.badge-direct{background:rgba(82,199,136,0.2);color:var(--green);border:1px solid rgba(82,199,136,0.3)}
+.badge-hidden{background:rgba(78,205,196,0.2);color:var(--teal);border:1px solid rgba(78,205,196,0.3)}
+.badge-exotic{background:rgba(224,122,95,0.2);color:var(--terra);border:1px solid rgba(224,122,95,0.3)}
+
+.card-body{padding:1rem 1.25rem 1.25rem}
+.card-num{font-size:.7rem;color:var(--muted);font-weight:600;letter-spacing:.08em;margin-bottom:.2rem}
+.card-name{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:700;margin-bottom:.5rem}
+.card-route{font-size:.75rem;color:var(--muted);margin-bottom:.75rem;line-height:1.5}
+.card-footer{display:flex;align-items:center;justify-content:space-between}
+.card-flight-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:700;color:var(--amber);
+}
+.card-flight-price small{font-size:.7rem;color:var(--muted);font-family:'Nunito',sans-serif;font-weight:400;display:block;margin-top:-4px}
+.card-total{
+  text-align:right;
+  font-size:.75rem;
+}
+.card-total .t-lbl{color:var(--muted)}
+.card-total .t-val{color:var(--cream);font-weight:700;font-size:.9rem}
+
+.budget-meter{
+  margin-top:.75rem;
+  height:3px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;
+}
+.budget-meter-fill{height:100%;border-radius:2px;transition:width .5s ease}
+
+/* ── MODAL ────────────────────────────────────────────────────── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(5,8,18,0.88);
+  backdrop-filter:blur(12px);
+  display:none;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.modal-overlay.open{display:block}
+.modal{
+  max-width:900px;margin:2rem auto;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:calc(var(--r)*1.5);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  animation:slideUp .4s ease;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+
+.modal-hero{
+  position:relative;height:320px;overflow:hidden;
+}
+.modal-hero img{width:100%;height:100%;object-fit:cover}
+.modal-hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, var(--surface) 0%, rgba(17,24,39,0.7) 50%, transparent 100%);
+}
+.modal-close{
+  position:absolute;top:1rem;right:1rem;
+  width:36px;height:36px;
+  background:rgba(0,0,0,0.6);
+  border:1px solid var(--border);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--cream);font-size:1.1rem;
+  transition:all .2s;
+  z-index:10;
+}
+.modal-close:hover{background:var(--terra);border-color:var(--terra)}
+.modal-header{
+  position:absolute;bottom:1.5rem;left:2rem;right:5rem;
+}
+.modal-cat{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:.4rem}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;line-height:1.1}
+.modal-subtitle{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+
+/* TABS */
+.modal-tabs{
+  display:flex;gap:0;
+  border-bottom:1px solid var(--border);
+  overflow-x:auto;
+}
+.tab-btn{
+  background:none;border:none;
+  padding:.9rem 1.5rem;
+  color:var(--muted);
+  font-family:'Nunito',sans-serif;
+  font-size:.85rem;font-weight:600;
+  cursor:pointer;
+  border-bottom:2px solid transparent;
+  transition:.2s;white-space:nowrap;
+}
+.tab-btn:hover{color:var(--cream)}
+.tab-btn.active{color:var(--amber);border-bottom-color:var(--amber)}
+
+.modal-body{padding:2rem}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* Overview */
+.overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem}
+@media(max-width:580px){.overview-grid{grid-template-columns:1fr}}
+.ov-box{
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:1.25rem;
+}
+.ov-box h4{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:.75rem}
+.ov-row{display:flex;justify-content:space-between;margin-bottom:.5rem;font-size:.85rem}
+.ov-row span:first-child{color:var(--muted)}
+.ov-row span:last-child{font-weight:600;text-align:right;max-width:55%}
+.desc-text{font-size:.9rem;line-height:1.75;color:rgba(240,234,214,0.85)}
+.highlights{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.highlight{
+  background:rgba(245,166,35,0.1);
+  border:1px solid rgba(245,166,35,0.2);
+  border-radius:50px;
+  padding:.3rem .8rem;
+  font-size:.75rem;
+  color:var(--amber2);
+}
+
+/* Itinerary */
+.itinerary{display:flex;flex-direction:column;gap:1rem}
+.day-row{
+  display:flex;gap:1rem;
+  background:rgba(255,255,255,0.02);
+  border:1px solid var(--border);
+  border-radius:calc(var(--r)/1.2);
+  padding:1rem;
+  transition:.2s;
+}
+.day-row:hover{border-color:rgba(245,166,35,0.3);background:rgba(245,166,35,0.04)}
+.day-num{
+  flex-shrink:0;
+  width:52px;height:52px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--amber),var(--terra));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:#000;
+  line-height:1;
+}
+.day-num small{font-family:'Nunito',sans-serif;font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;color:#000}
+.day-content h4{font-size:1rem;font-weight:700;margin-bottom:.25rem;color:var(--cream)}
+.day-content p{font-size:.82rem;color:var(--muted);line-height:1.6}
+.day-content .day-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.day-tag{
+  background:rgba(78,205,196,0.1);
+  border:1px solid rgba(78,205,196,0.2);
+  border-radius:4px;padding:.15rem .5rem;
+  font-size:.7rem;color:var(--teal);
+}
+
+/* Costs */
+.cost-summary{
+  background:linear-gradient(135deg,rgba(245,166,35,0.1),rgba(224,122,95,0.1));
+  border:1px solid rgba(245,166,35,0.2);
+  border-radius:var(--r);
+  padding:1.5rem;
+  margin-bottom:1.5rem;
+  text-align:center;
+}
+.cost-total{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:700;
+  color:var(--amber);
+  display:block;
+}
+.cost-total-lbl{font-size:.8rem;color:var(--muted);margin-top:.25rem}
+.cost-pp{font-size:.85rem;color:var(--cream);margin-top:.5rem}
+.cost-table{width:100%;border-collapse:collapse;margin-bottom:1.5rem}
+.cost-table th{
+  text-align:left;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);padding:.5rem .75rem;border-bottom:1px solid var(--border);
+}
+.cost-table td{
+  padding:.7rem .75rem;font-size:.85rem;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  vertical-align:top;
+}
+.cost-table td:last-child{text-align:right;font-weight:700;color:var(--amber2)}
+.cost-table .total-row td{
+  border-top:1px solid var(--border);
+  font-weight:700;color:var(--amber);
+  font-size:.95rem;
+}
+.cost-cat-icon{
+  display:inline-block;width:28px;height:28px;border-radius:6px;
+  background:rgba(255,255,255,0.06);
+  text-align:center;line-height:28px;margin-right:.5rem;
+  font-size:1rem;
+}
+.cost-note{
+  font-size:.8rem;color:var(--muted);
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius:8px;padding:1rem;
+  line-height:1.7;
+}
+.cost-note b{color:var(--cream)}
+
+/* Practical */
+.practical-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+@media(max-width:540px){.practical-grid{grid-template-columns:1fr}}
+.prac-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:1.25rem;
+}
+.prac-card h4{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:.75rem;display:flex;align-items:center;gap:.4rem}
+.prac-card p,.prac-card li{font-size:.83rem;color:rgba(240,234,214,0.8);line-height:1.7;margin-bottom:.35rem}
+.prac-card ul{padding-left:1.2rem}
+.visa-ok{color:var(--green)!important;font-weight:700}
+.visa-req{color:var(--terra)!important;font-weight:700}
+.visa-check{color:var(--amber)!important;font-weight:700}
+.alert-box{
+  background:rgba(248,113,113,0.08);
+  border:1px solid rgba(248,113,113,0.2);
+  border-radius:8px;
+  padding:1rem;
+  font-size:.82rem;
+  color:#fca5a5;
+  line-height:1.7;
+  margin-bottom:1rem;
+}
+.info-box{
+  background:rgba(245,166,35,0.07);
+  border:1px solid rgba(245,166,35,0.2);
+  border-radius:8px;
+  padding:1rem;
+  font-size:.82rem;
+  color:rgba(245,166,35,0.9);
+  line-height:1.7;
+}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:5rem 2rem;color:var(--muted)}
+.empty h3{font-family:'Cormorant Garamond',serif;font-size:2rem;margin-bottom:.5rem;color:var(--cream)}
+
+/* FOOTER */
+footer{
+  text-align:center;padding:3rem 1.5rem;
+  border-top:1px solid var(--border);
+  color:var(--muted);font-size:.8rem;
+}
+footer a{color:var(--amber);text-decoration:none}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .5s ease, transform .5s ease}
+.fade-in.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .modal{margin:.5rem;border-radius:var(--r)}
+  .modal-title{font-size:2rem}
+  .modal-body{padding:1.25rem}
+  .overview-grid{grid-template-columns:1fr}
+  .controls{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="stars" id="stars"></div>
+  <div style="position:relative;z-index:1">
+    <div class="hero-badge">✈ Family Vacation Planner · April 2025</div>
+    <h1>Where Will<br/>You Go?</h1>
+    <p>50 destinations, real flights, real budgets. Find the perfect 2-week adventure for your family of 4.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">50</span><span class="lbl">Destinations</span></div>
+      <div class="hero-stat"><span class="num">5</span><span class="lbl">Categories</span></div>
+      <div class="hero-stat"><span class="num">$450</span><span class="lbl">Lowest Flight</span></div>
+      <div class="hero-stat"><span class="num">2 Weeks</span><span class="lbl">Holiday</span></div>
+    </div>
+    <div class="scroll-down" onclick="document.getElementById('main').scrollIntoView({behavior:'smooth'})">
+      <span>Explore All</span>
+      <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MAIN ═══════════════════════════════════════════════════════ -->
+<section id="main">
+  <p class="section-label">Discover Your Holiday</p>
+  <h2 class="section-title">All Destinations</h2>
+
+  <div class="controls">
+    <div class="filter-group" id="filters">
+      <button class="filter-btn active" data-cat="all">🌍 All (50)</button>
+      <button class="filter-btn" data-cat="Direct">✈ Direct</button>
+      <button class="filter-btn" data-cat="Exotic (Integrated)">🌴 Exotic – Same Day</button>
+      <button class="filter-btn" data-cat="Exotic (Overnight)">🌙 Exotic – Overnight</button>
+      <button class="filter-btn" data-cat="Hidden (Same Day)">🗺 Hidden – Same Day</button>
+      <button class="filter-btn" data-cat="Hidden (Overnight)">🌙 Hidden – Overnight</button>
+    </div>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input type="text" id="searchInput" placeholder="Search destinations…"/>
+    </div>
+  </div>
+
+  <p class="results-info"><span id="resultCount">50</span> destinations shown</p>
+
+  <div class="grid" id="destGrid"></div>
+  <div class="empty" id="emptyState" style="display:none">
+    <h3>No destinations found</h3>
+    <p>Try adjusting your search or filters</p>
+  </div>
+</section>
+
+<!-- ══ MODAL ══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent">
+    <div class="modal-hero">
+      <img id="modalImg" src="" alt="" loading="lazy"/>
+      <div class="modal-hero-overlay"></div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      <div class="modal-header">
+        <div class="modal-cat" id="modalCat"></div>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div class="modal-subtitle" id="modalSubtitle"></div>
+      </div>
+    </div>
+    <div class="modal-tabs">
+      <button class="tab-btn active" onclick="switchTab('overview',this)">Overview</button>
+      <button class="tab-btn" onclick="switchTab('itinerary',this)">14-Day Itinerary</button>
+      <button class="tab-btn" onclick="switchTab('costs',this)">Budget & Costs</button>
+      <button class="tab-btn" onclick="switchTab('practical',this)">Practical Info</button>
+    </div>
+    <div class="modal-body">
+      <div class="tab-panel active" id="tab-overview"></div>
+      <div class="tab-panel" id="tab-itinerary"></div>
+      <div class="tab-panel" id="tab-costs"></div>
+      <div class="tab-panel" id="tab-practical"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>✈ Flights depart from <strong>Sharm El-Sheikh (SSH)</strong> · Family of 4 (2 adults + children aged 10 & 12) · April 2025</p>
+  <p style="margin-top:.5rem">Prices are estimates. Always verify with airline & booking platforms · Built with ❤ for adventure families</p>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   DATA — All 50 Destinations
+═══════════════════════════════════════════════════ */
+const DESTINATIONS = [
+/* ── DIRECT ── */
+{id:1,name:"Venice",country:"Italy",code:"VCE",cat:"Direct",flightPrice:450,
+ img:"https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=800&q=80",
+ outbound:"Apr 3: SSH → VCE (Wizz Air Malta)",ret:"Apr 17: VCE → SSH (Wizz Air Malta)",
+ dates:"Apr 3 – Apr 17"},
+{id:2,name:"Berlin",country:"Germany",code:"BER",cat:"Direct",flightPrice:520,
+ img:"https://images.unsplash.com/photo-1560969184-10fe8719e047?w=800&q=80",
+ outbound:"Apr 4: SSH → BER (easyJet)",ret:"Apr 18: BER → SSH (easyJet)",
+ dates:"Apr 4 – Apr 18"},
+{id:3,name:"London",country:"UK",code:"LTN/LGW",cat:"Direct",flightPrice:680,
+ img:"https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80",
+ outbound:"Apr 3: SSH → LGW (Wizz Air UK / easyJet)",ret:"Apr 16: LGW → SSH (easyJet)",
+ dates:"Apr 3 – Apr 16"},
+{id:4,name:"Milan",country:"Italy",code:"MXP",cat:"Direct",flightPrice:720,
+ img:"https://images.unsplash.com/photo-1463797221720-6b07e6426c24?w=800&q=80",
+ outbound:"Apr 4: SSH → MXP (easyJet)",ret:"Apr 18: MXP → SSH (easyJet)",
+ dates:"Apr 4 – Apr 18"},
+{id:5,name:"Vienna",country:"Austria",code:"VIE",cat:"Direct",flightPrice:720,
+ img:"https://images.unsplash.com/photo-1516550893923-42d28e5677af?w=800&q=80",
+ outbound:"Apr 4: SSH → VIE (Wizz Air Malta)",ret:"Apr 18: VIE → SSH (Wizz Air Malta)",
+ dates:"Apr 4 – Apr 18"},
+{id:6,name:"Rome",country:"Italy",code:"FCO",cat:"Direct",flightPrice:800,
+ img:"https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=800&q=80",
+ outbound:"Apr 4: SSH → FCO (Wizz Air Malta)",ret:"Apr 18: FCO → SSH (Wizz Air Malta)",
+ dates:"Apr 4 – Apr 18"},
+{id:7,name:"Budapest",country:"Hungary",code:"BUD",cat:"Direct",flightPrice:880,
+ img:"https://images.unsplash.com/photo-1585135497273-1a86b09fe70e?w=800&q=80",
+ outbound:"Apr 3: SSH → BUD (Wizz Air)",ret:"Apr 15: BUD → SSH (Wizz Air)",
+ dates:"Apr 3 – Apr 15"},
+{id:8,name:"Abu Dhabi",country:"UAE",code:"AUH",cat:"Direct",flightPrice:900,
+ img:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80",
+ outbound:"Apr 3: SSH → AUH (Wizz Air Abu Dhabi)",ret:"Apr 15: AUH → SSH (Wizz Air Abu Dhabi)",
+ dates:"Apr 3 – Apr 15"},
+{id:9,name:"Naples",country:"Italy",code:"NAP",cat:"Direct",flightPrice:700,
+ img:"https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800&q=80",
+ outbound:"Apr 4: SSH → NAP (easyJet)",ret:"Apr 18: NAP → SSH (easyJet)",
+ dates:"Apr 4 – Apr 18"},
+{id:10,name:"Warsaw",country:"Poland",code:"WAW",cat:"Direct",flightPrice:1000,
+ img:"https://images.unsplash.com/photo-1546552595-49886e6d8b12?w=800&q=80",
+ outbound:"Apr 4: SSH → WAW (Wizz Air)",ret:"Apr 16: WAW → SSH (Wizz Air)",
+ dates:"Apr 4 – Apr 16"},
+
+/* ── EXOTIC (INTEGRATED) ── */
+{id:11,name:"Cape Verde",country:"Sal Island",code:"SID",cat:"Exotic (Integrated)",flightPrice:1144,
+ img:"https://images.unsplash.com/photo-1548574505-5e239809ee19?w=800&q=80",
+ outbound:"Apr 3: SSH → BRU (AJet) → SID (TUI fly)",ret:"Apr 17: SID → BRU (TUI fly) → SSH (AJet)",
+ dates:"Apr 3 – Apr 17"},
+{id:12,name:"Maldives",country:"Indian Ocean",code:"MLE",cat:"Exotic (Integrated)",flightPrice:1400,
+ img:"https://images.unsplash.com/photo-1573843981267-be1480dea72e?w=800&q=80",
+ outbound:"Apr 3: SSH → AUH → MLE (Wizz Air AUH)",ret:"Apr 15: MLE → AUH → SSH (Wizz Air AUH)",
+ dates:"Apr 3 – Apr 15"},
+{id:13,name:"Samarkand",country:"Uzbekistan",code:"SKD",cat:"Exotic (Integrated)",flightPrice:1320,
+ img:"https://images.unsplash.com/photo-1609137144813-7d9921338f24?w=800&q=80",
+ outbound:"Apr 3: SSH → AUH → SKD (Wizz Air AUH)",ret:"Apr 16: SKD → AUH → SSH (Wizz Air AUH)",
+ dates:"Apr 3 – Apr 16"},
+{id:14,name:"Seychelles",country:"Indian Ocean",code:"SEZ",cat:"Exotic (Integrated)",flightPrice:1900,
+ img:"https://images.unsplash.com/photo-1607913546445-b98e19073f58?w=800&q=80",
+ outbound:"Apr 3: SSH → AUH (Wizz) → SEZ (Etihad)",ret:"Apr 17: SEZ → AUH → SSH (Etihad/Wizz)",
+ dates:"Apr 3 – Apr 17"},
+{id:15,name:"Tenerife",country:"Spain (Canary Islands)",code:"TFS",cat:"Exotic (Integrated)",flightPrice:1100,
+ img:"https://images.unsplash.com/photo-1510001618818-4b4e3d86bf0e?w=800&q=80",
+ outbound:"Apr 4: SSH → MXP (easyJet) → TFS (Ryanair)",ret:"Apr 18: TFS → MXP → SSH (Ryanair/easyJet)",
+ dates:"Apr 4 – Apr 18"},
+
+/* ── HIDDEN (SAME DAY) ── */
+{id:16,name:"Barcelona",country:"Spain",code:"BCN",cat:"Hidden (Same Day)",flightPrice:1040,
+ img:"https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=800&q=80",
+ outbound:"Apr 4: SSH → FCO (Wizz) → BCN (Vueling)",ret:"Apr 18: BCN → FCO → SSH (Vueling/Wizz)",
+ dates:"Apr 4 – Apr 18"},
+{id:17,name:"Madrid",country:"Spain",code:"MAD",cat:"Hidden (Same Day)",flightPrice:950,
+ img:"https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=800&q=80",
+ outbound:"Apr 4: SSH → MXP (easyJet) → MAD (Ryanair)",ret:"Apr 18: MAD → MXP → SSH (Ryanair/easyJet)",
+ dates:"Apr 4 – Apr 18"},
+{id:18,name:"Lisbon",country:"Portugal",code:"LIS",cat:"Hidden (Same Day)",flightPrice:1100,
+ img:"https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800&q=80",
+ outbound:"Apr 3: SSH → VCE (Wizz) → LIS (Ryanair)",ret:"Apr 17: LIS → VCE → SSH (Ryanair/Wizz)",
+ dates:"Apr 3 – Apr 17"},
+{id:19,name:"Paris",country:"France",code:"BVA",cat:"Hidden (Same Day)",flightPrice:980,
+ img:"https://images.unsplash.com/photo-1502602915841-11adca4f01d3?w=800&q=80",
+ outbound:"Apr 4: SSH → VIE (Wizz) → BVA (Ryanair)",ret:"Apr 18: BVA → VIE → SSH (Ryanair/Wizz)",
+ dates:"Apr 4 – Apr 18"},
+{id:20,name:"Athens",country:"Greece",code:"ATH",cat:"Hidden (Same Day)",flightPrice:1050,
+ img:"https://images.unsplash.com/photo-1555993539-1732b0258235?w=800&q=80",
+ outbound:"Apr 3: SSH → BUD (Wizz) → ATH (Wizz)",ret:"Apr 15: ATH → BUD → SSH (Wizz/Wizz)",
+ dates:"Apr 3 – Apr 15"},
+{id:21,name:"Porto",country:"Portugal",code:"OPO",cat:"Hidden (Same Day)",flightPrice:1000,
+ img:"https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800&q=80",
+ outbound:"Apr 4: SSH → MXP (easyJet) → OPO (Ryanair)",ret:"Apr 18: OPO → MXP → SSH (Ryanair/easyJet)",
+ dates:"Apr 4 – Apr 18"},
+{id:22,name:"Ibiza",country:"Spain",code:"IBZ",cat:"Hidden (Same Day)",flightPrice:920,
+ img:"https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=800&q=80",
+ outbound:"Apr 3: SSH → VCE (Wizz) → IBZ (Ryanair)",ret:"Apr 17: IBZ → VCE → SSH (Ryanair/Wizz)",
+ dates:"Apr 3 – Apr 17"},
+{id:23,name:"Malta",country:"Malta",code:"MLA",cat:"Hidden (Same Day)",flightPrice:900,
+ img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+ outbound:"Apr 4: SSH → FCO (Wizz) → MLA (Ryanair)",ret:"Apr 18: MLA → FCO → SSH (Ryanair/Wizz)",
+ dates:"Apr 4 – Apr 18"},
+{id:24,name:"Reykjavik",country:"Iceland",code:"KEF",cat:"Hidden (Same Day)",flightPrice:1400,
+ img:"https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&q=80",
+ outbound:"Apr 3: SSH → BUD (Wizz) → KEF (Wizz)",ret:"Apr 15: KEF → BUD → SSH (Wizz/Wizz)",
+ dates:"Apr 3 – Apr 15"},
+{id:25,name:"Tbilisi",country:"Georgia",code:"TBS",cat:"Hidden (Same Day)",flightPrice:1200,
+ img:"https://images.unsplash.com/photo-1598897516650-bddc91d4a5b6?w=800&q=80",
+ outbound:"Apr 4: SSH → SAW (Pegasus) → TBS (Pegasus)",ret:"Apr 18: TBS → SAW → SSH (Pegasus)",
+ dates:"Apr 4 – Apr 18"},
+{id:26,name:"Baku",country:"Azerbaijan",code:"GYD",cat:"Hidden (Same Day)",flightPrice:1100,
+ img:"https://images.unsplash.com/photo-1601214090497-f60fc00e8c8a?w=800&q=80",
+ outbound:"Apr 4: SSH → AUH (Wizz) → GYD (Wizz)",ret:"Apr 18: GYD → AUH → SSH (Wizz/Wizz)",
+ dates:"Apr 4 – Apr 18"},
+{id:27,name:"Copenhagen",country:"Denmark",code:"CPH",cat:"Hidden (Same Day)",flightPrice:1050,
+ img:"https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?w=800&q=80",
+ outbound:"Apr 4: SSH → VIE (Wizz) → CPH (Ryanair)",ret:"Apr 18: CPH → VIE → SSH (Ryanair/Wizz)",
+ dates:"Apr 4 – Apr 18"},
+{id:28,name:"Edinburgh",country:"UK (Scotland)",code:"EDI",cat:"Hidden (Same Day)",flightPrice:1100,
+ img:"https://images.unsplash.com/photo-1575408264798-b50b252663e6?w=800&q=80",
+ outbound:"Apr 3: SSH → LGW (easyJet) → EDI (easyJet)",ret:"Apr 16: EDI → LGW → SSH (easyJet)",
+ dates:"Apr 3 – Apr 16"},
+{id:29,name:"Amsterdam",country:"Netherlands",code:"AMS",cat:"Hidden (Same Day)",flightPrice:1150,
+ img:"https://images.unsplash.com/photo-1534351590666-13e3e96b5017?w=800&q=80",
+ outbound:"Apr 4: SSH → MXP (easyJet) → AMS (easyJet)",ret:"Apr 18: AMS → MXP → SSH (easyJet)",
+ dates:"Apr 4 – Apr 18"},
+{id:30,name:"Nice",country:"France",code:"NCE",cat:"Hidden (Same Day)",flightPrice:950,
+ img:"https://images.unsplash.com/photo-1544764200-d834fd210a23?w=800&q=80",
+ outbound:"Apr 4: SSH → FCO (Wizz) → NCE (Wizz/easy)",ret:"Apr 18: NCE → FCO → SSH (Wizz)",
+ dates:"Apr 4 – Apr 18"},
+{id:31,name:"Prague",country:"Czechia",code:"PRG",cat:"Hidden (Same Day)",flightPrice:980,
+ img:"https://images.unsplash.com/photo-1541849546-216549ae216d?w=800&q=80",
+ outbound:"Apr 3: SSH → BUD (Wizz) → PRG (Ryanair)",ret:"Apr 15: PRG → BUD → SSH (Ryanair/Wizz)",
+ dates:"Apr 3 – Apr 15"},
+{id:32,name:"Valencia",country:"Spain",code:"VLC",cat:"Hidden (Same Day)",flightPrice:920,
+ img:"https://images.unsplash.com/photo-1563699369-d7d68cefadca?w=800&q=80",
+ outbound:"Apr 4: SSH → MXP (easyJet) → VLC (Ryanair)",ret:"Apr 18: VLC → MXP → SSH (Ryanair/easyJet)",
+ dates:"Apr 4 – Apr 18"},
+{id:33,name:"Stockholm",country:"Sweden",code:"ARN/NYO",cat:"Hidden (Same Day)",flightPrice:1020,
+ img:"https://images.unsplash.com/photo-1509356843151-3e7d96241e11?w=800&q=80",
+ outbound:"Apr 4: SSH → VIE (Wizz) → NYO (Ryanair)",ret:"Apr 18: NYO → VIE → SSH (Ryanair/Wizz)",
+ dates:"Apr 4 – Apr 18"},
+{id:34,name:"Almaty",country:"Kazakhstan",code:"ALA",cat:"Hidden (Same Day)",flightPrice:1300,
+ img:"https://images.unsplash.com/photo-1598897516650-bddc91d4a5b6?w=800&q=80",
+ outbound:"Apr 3: SSH → AUH (Wizz) → ALA (Wizz)",ret:"Apr 15: ALA → AUH → SSH (Wizz/Wizz)",
+ dates:"Apr 3 – Apr 15"},
+{id:35,name:"Palermo",country:"Sicily, Italy",code:"PMO",cat:"Hidden (Same Day)",flightPrice:850,
+ img:"https://images.unsplash.com/photo-1543429257-bb79c2aaad22?w=800&q=80",
+ outbound:"Apr 4: SSH → NAP (easyJet) → PMO (Ryanair)",ret:"Apr 18: PMO → NAP → SSH (Ryanair/easyJet)",
+ dates:"Apr 4 – Apr 18"},
+
+/* ── EXOTIC (OVERNIGHT) ── */
+{id:36,name:"Bangkok",country:"Thailand",code:"BKK",cat:"Exotic (Overnight)",flightPrice:1850,
+ img:"https://images.unsplash.com/photo-1508009603885-50cf7c8dd0d5?w=800&q=80",
+ outbound:"Apr 3–4: SSH → AUH (Wizz, overnight) → BKK (Etihad/Indigo)",ret:"Apr 17–18: BKK → AUH → SSH (Etihad/Wizz)",
+ dates:"Apr 4 – Apr 17"},
+{id:37,name:"Phuket",country:"Thailand",code:"HKT",cat:"Exotic (Overnight)",flightPrice:1950,
+ img:"https://images.unsplash.com/photo-1527090526205-beaac8dc3c62?w=800&q=80",
+ outbound:"Apr 3–4: SSH → AUH (Wizz, overnight) → HKT (Etihad/Air Arabia)",ret:"Apr 16–17: HKT → AUH → SSH",
+ dates:"Apr 4 – Apr 16"},
+{id:38,name:"Zanzibar",country:"Tanzania",code:"ZNZ",cat:"Exotic (Overnight)",flightPrice:1980,
+ img:"https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=800&q=80",
+ outbound:"Apr 4–5: SSH → MXP (easyJet, overnight) → ZNZ (Neos Air)",ret:"Apr 18–19: ZNZ → MXP → SSH",
+ dates:"Apr 5 – Apr 18"},
+{id:39,name:"Colombo",country:"Sri Lanka",code:"CMB",cat:"Exotic (Overnight)",flightPrice:1650,
+ img:"https://images.unsplash.com/photo-1566552881560-0be862a7c445?w=800&q=80",
+ outbound:"Apr 3–4: SSH → AUH (Wizz, overnight) → CMB (Air Arabia)",ret:"Apr 16–17: CMB → AUH → SSH",
+ dates:"Apr 4 – Apr 16"},
+
+/* ── HIDDEN (OVERNIGHT) ── */
+{id:40,name:"Marrakech",country:"Morocco",code:"RAK",cat:"Hidden (Overnight)",flightPrice:1080,
+ img:"https://images.unsplash.com/photo-1523987043823-dea41e79b6ca?w=800&q=80",
+ outbound:"Apr 4–5: SSH → FCO (Wizz, overnight) → RAK (Ryanair/Wizz)",ret:"Apr 17–18: RAK → FCO → SSH",
+ dates:"Apr 5 – Apr 17"},
+{id:41,name:"Gran Canaria",country:"Spain",code:"LPA",cat:"Hidden (Overnight)",flightPrice:1200,
+ img:"https://images.unsplash.com/photo-1617171285047-38ec4a18e4e8?w=800&q=80",
+ outbound:"Apr 4–5: SSH → MXP (easyJet, overnight) → LPA (Ryanair)",ret:"Apr 18–19: LPA → MXP → SSH",
+ dates:"Apr 5 – Apr 18"},
+{id:42,name:"Faro",country:"Portugal (Algarve)",code:"FAO",cat:"Hidden (Overnight)",flightPrice:1100,
+ img:"https://images.unsplash.com/photo-1578679960769-d42539e87db5?w=800&q=80",
+ outbound:"Apr 3–4: SSH → LGW (easyJet, overnight) → FAO (easyJet)",ret:"Apr 15–16: FAO → LGW → SSH",
+ dates:"Apr 4 – Apr 15"},
+{id:43,name:"Dubrovnik",country:"Croatia",code:"DBV",cat:"Hidden (Overnight)",flightPrice:950,
+ img:"https://images.unsplash.com/photo-1555990899-7e5d00c4afb0?w=800&q=80",
+ outbound:"Apr 4–5: SSH → FCO (Wizz, overnight) → DBV (Vueling)",ret:"Apr 17–18: DBV → FCO → SSH",
+ dates:"Apr 5 – Apr 17"},
+{id:44,name:"Tirana",country:"Albania",code:"TIA",cat:"Hidden (Overnight)",flightPrice:920,
+ img:"https://images.unsplash.com/photo-1577493340887-b7bfff550145?w=800&q=80",
+ outbound:"Apr 3–4: SSH → BUD (Wizz, overnight) → TIA (Wizz)",ret:"Apr 14–15: TIA → BUD → SSH",
+ dates:"Apr 4 – Apr 14"},
+{id:45,name:"Larnaca",country:"Cyprus",code:"LCA",cat:"Hidden (Overnight)",flightPrice:890,
+ img:"https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=800&q=80",
+ outbound:"Apr 4–5: SSH → VIE (Wizz, overnight) → LCA (Wizz/Ryanair)",ret:"Apr 17–18: LCA → VIE → SSH",
+ dates:"Apr 5 – Apr 17"},
+{id:46,name:"Tallinn",country:"Estonia",code:"TLL",cat:"Hidden (Overnight)",flightPrice:1050,
+ img:"https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=800&q=80",
+ outbound:"Apr 4–5: SSH → MXP (easyJet, overnight) → TLL (Ryanair)",ret:"Apr 17–18: TLL → MXP → SSH",
+ dates:"Apr 5 – Apr 17"},
+{id:47,name:"Sofia",country:"Bulgaria",code:"SOF",cat:"Hidden (Overnight)",flightPrice:860,
+ img:"https://images.unsplash.com/photo-1548574505-5e239809ee19?w=800&q=80",
+ outbound:"Apr 4–5: SSH → NAP (easyJet, overnight) → SOF (Wizz)",ret:"Apr 18–19: SOF → NAP → SSH",
+ dates:"Apr 5 – Apr 18"},
+{id:48,name:"Ponta Delgada",country:"Azores, Portugal",code:"PDL",cat:"Hidden (Overnight)",flightPrice:1350,
+ img:"https://images.unsplash.com/photo-1601214090497-f60fc00e8c8a?w=800&q=80",
+ outbound:"Apr 3–4: SSH → LGW (easyJet, overnight) → PDL (Ryanair)",ret:"Apr 15–16: PDL → LGW → SSH",
+ dates:"Apr 4 – Apr 15"},
+{id:49,name:"Bari",country:"Italy (Puglia)",code:"BRI",cat:"Hidden (Overnight)",flightPrice:940,
+ img:"https://images.unsplash.com/photo-1543429257-bb79c2aaad22?w=800&q=80",
+ outbound:"Apr 4–5: SSH → BUD (Wizz, overnight) → BRI (Wizz)",ret:"Apr 15–16: BRI → BUD → SSH",
+ dates:"Apr 5 – Apr 15"},
+{id:50,name:"Amman",country:"Jordan",code:"AMM",cat:"Hidden (Overnight)",flightPrice:1000,
+ img:"https://images.unsplash.com/photo-1586769852044-692d6e3703f0?w=800&q=80",
+ outbound:"Apr 3–4: SSH → AUH (Wizz, overnight) → AMM (Wizz AUH)",ret:"Apr 15–16: AMM → AUH → SSH",
+ dates:"Apr 4 – Apr 15"},
+];
+
+/* ═══════════════════════════════════════════════════
+   DETAILED INFO — for featured destinations
+═══════════════════════════════════════════════════ */
+const DETAILS = {
+1: { /* Venice */
+  desc:"Venice is a magical floating city that enchants visitors of all ages. Kids will love exploring the winding canalside alleys, feeding pigeons in St Mark's Square, and riding gondolas. Budget-smart families can keep costs down by staying on the mainland in Mestre (15 min train ride), eating at market stalls, and using the walk-everywhere approach.",
+  highlights:["UNESCO World Heritage","No cars — walk everywhere","Day trips to Murano, Burano","Mask-making workshops","Gondola rides"],
+  stay:"Family Airbnb or 3★ hotel in Mestre / Venice proper",
+  carNeeded:false,
+  itinerary:[
+    {d:"1–2",t:"Arrive & Get Lost",desc:"Arrive in Venice, check in, walk to the Rialto Bridge. Evening stroll along Canal Grande. Grab pizza from a local bacaro."},
+    {d:"3–4",t:"St Mark's & Doge's Palace",desc:"Visit St Mark's Basilica (free inside), climb the Campanile for views ($10 each), explore Doge's Palace. Kids love the Bridge of Sighs."},
+    {d:"5",t:"Murano Glass Island",desc:"Take the vaporetto to Murano, watch glass-blowing demonstrations (free), and explore the colourful island. Kids are mesmerised."},
+    {d:"6",t:"Burano Colour Island",desc:"Day trip to Burano — the most photogenic island with rainbow-painted fishermen's houses. Gelato stop essential."},
+    {d:"7–8",t:"Mainland Day Trips",desc:"Train to Padua (35 min, $7 each way) and see the Scrovegni Chapel frescoes. Or take a bus to the Brenta Riviera villas."},
+    {d:"9–10",t:"Venice Hidden Gems",desc:"Explore Cannaregio neighbourhood, visit the Jewish Ghetto, and find the secret bookshop (Libreria Acqua Alta). Canal boat to Lido beach."},
+    {d:"11–12",t:"Verona Day Trip",desc:"Train to Verona (1h 10min, ~$15 each way) — see Juliet's balcony, walk the Roman Arena, explore the historic centre."},
+    {d:"13",t:"Gondola & Cicchetti Day",desc:"Treat the family to a 30-min gondola ride (~$90 per gondola for 5 people). Lunch on cicchetti (Venetian tapas) at local bars."},
+    {d:"14",t:"Markets & Departure Prep",desc:"Morning at Rialto fish market, final gelato, souvenir shopping. Pack and prepare for early morning flight home."},
+  ],
+  costs:{flights:450,accommodation:[{n:"14 nights Airbnb Mestre (2BR)",v:980},{n:"Local vaporetto passes (7-day × 4)",v:280}],food:[{n:"Meals (budget: self-catering + eat out 1×/day)",v:700}],transport:[{n:"Train to/from Padua, Verona, etc.",v:160}],activities:[{n:"Doge's Palace + Campanile tickets",v:110},{n:"Gondola ride (shared)",v:90},{n:"Misc entry fees & workshops",v:80}],misc:[{n:"Shopping, snacks, tips",v:150}]},
+  visa:{eu:"No Schengen visa needed for EU/UK passports. Egyptian/other passports require Schengen tourist visa (apply well in advance)."},
+  vaccines:"No mandatory vaccinations. Routine vaccinations recommended (MMR, DTP, Hepatitis A).",
+  weather:"April in Venice: 14–19°C, occasional rain. Pack layers and a light waterproof jacket.",
+  currency:"Euro (€). ATMs widely available. Cards accepted almost everywhere.",
+  tips:["Buy the VeneziaUnica pass online before arrival","Stay in Mestre to cut accommodation costs by 40%","Book Doge's Palace online to skip queues","Free entry to most church interiors","Kids under 6 ride vaporetto free"],
+},
+
+7: { /* Budapest */
+  desc:"Budapest is one of Europe's best value capitals — a stunning, family-friendly city straddling the Danube. With magnificent thermal baths, a fairy-tale castle, interactive science museums, and hearty food at low prices, it ticks every box for budget-conscious families. Eastern European prices make your money go much further than Paris or London.",
+  highlights:["Széchenyi Thermal Baths","Buda Castle & Fisherman's Bastion","Budapest Zoo","Interactive science museums","River cruises","Street food & lángos"],
+  stay:"3★ family hotel in Pest side near the Great Market",
+  carNeeded:false,
+  itinerary:[
+    {d:"1–2",t:"Arrival & Buda Castle Hill",desc:"Arrive, check in, walk to Buda Castle via the funicular (or free stairs). Explore Fisherman's Bastion at golden hour — stunning views at no cost."},
+    {d:"3",t:"Thermal Bath Day",desc:"Full day at Széchenyi Thermal Baths ($20 pp) — a classic Budapest experience. Kids love the pools! Pack towels and swimwear."},
+    {d:"4",t:"City Park & Zoo",desc:"Visit Vajdahunyad Castle in City Park (free entry to grounds), then the Budapest Zoo (~$12 per kid, $16 per adult). Evening: goulash dinner."},
+    {d:"5",t:"Danube River Cruise",desc:"Evening river cruise on the Danube (~$15 pp) — best way to see the Parliament and Chain Bridge lit up. Daytime: Great Market Hall."},
+    {d:"6",t:"Parliament & Heroes Square",desc:"Tour the Parliament (book online, ~$20 adults, $10 kids) — one of the most beautiful buildings in Europe. Walk to Heroes' Square."},
+    {d:"7",t:"Memento Park Day Trip",desc:"Bus to Memento Park (Communist-era statue graveyard) — fascinating for older kids. Afternoon at free Millennium Underground Museum."},
+    {d:"8–9",t:"Danube Bend Day Trip",desc:"Train to Visegrád and Esztergom (stunning medieval sites) along the Danube Bend. Pack a picnic for the riverbank."},
+    {d:"10",t:"Escape Rooms & Ruin Bars",desc:"Try a family-friendly escape room (many in Budapest, ~$15 pp). Evening in the Jewish Quarter — colourful ruin bars for dinner."},
+    {d:"11",t:"Pálvölgyi Cave Tour",desc:"Guided tour through stalactite caves on the Buda Hills (~$12 pp) — a unique underground adventure kids absolutely love."},
+    {d:"12",t:"Lazy Spa & Food Day",desc:"Relax at Lukács or Rudas Baths. Afternoon cooking class or food tour through the market halls. Best lángos in Budapest."},
+    {d:"13",t:"Day Trip to Lake Balaton",desc:"Train to Lake Balaton (2h, ~$12 return) — Europe's largest freshwater lake. Swim, cycle, and eat fresh fish. Beautiful in April."},
+    {d:"14",t:"Last Strolls & Farewell",desc:"Morning coffee on the Chain Bridge promenade, final chimney cake, visit the Central Synagogue, then head to the airport."},
+  ],
+  costs:{flights:880,accommodation:[{n:"14 nights 3★ family hotel",v:980}],food:[{n:"Meals (mix self-catering & restaurants)",v:560}],transport:[{n:"Metro/bus passes × 4 + day trips",v:200}],activities:[{n:"Thermal baths (2 visits × 4)",v:160},{n:"Budapest Zoo × 4",v:56},{n:"Parliament tour × 4",v:80},{n:"Cave tour + misc",v:120}],misc:[{n:"Shopping, snacks, tips",v:120}]},
+  visa:{eu:"No Schengen visa for EU/UK citizens. Egyptian/other passports need Schengen visa."},
+  vaccines:"No mandatory vaccines. Standard routine vaccinations recommended.",
+  weather:"April Budapest: 10–18°C. Can be chilly in the evenings — bring a light jacket. Generally sunny.",
+  currency:"Hungarian Forint (HUF). Cash still widely used especially in smaller places.",
+  tips:["Budapest Card gives free public transport + museum discounts","Thermal baths are cheapest on weekdays","Kids under 6 free on all public transport","Book Parliament tour online","Eat at market halls for cheap, authentic food"],
+},
+
+9: { /* Naples */
+  desc:"Naples is raw, vibrant, noisy, and absolutely delicious. It's the home of real pizza, incredible ancient history, and gateway to Pompeii and the Amalfi Coast. Budget families will find amazing food at low prices, and the proximity to the best archaeological sites in Europe makes it incredible educational value. The chaos is part of the charm.",
+  highlights:["Best pizza in the world","Pompeii day trip","Mount Vesuvius hike","Amalfi Coast","Royal Palace & Museums","Castel dell'Ovo"],
+  stay:"B&B or budget hotel in historic centre near the port",
+  carNeeded:false,
+  itinerary:[
+    {d:"1–2",t:"Arrive & Pizza Trail",desc:"Check in, explore the historic centre (UNESCO site). Try a Margherita pizza at L'Antica Pizzeria da Michele (~$5 per person). Walk to Castel dell'Ovo."},
+    {d:"3",t:"Pompeii Day Trip",desc:"Train to Pompeii (40 min, ~$6 each way). Spend 4–5 hours in the ancient city — one of the most extraordinary experiences for kids. Entry ~$18 adult, free under 18 (EU) or ~$9 kids."},
+    {d:"4",t:"Mount Vesuvius",desc:"Circumvesuviana train + shuttle bus to Vesuvius crater (~$20 pp). A stunning 30-min hike to the rim with unforgettable views over the Bay of Naples."},
+    {d:"5",t:"National Archaeology Museum",desc:"One of the best archaeology museums in the world — full of Pompeii treasures. ~$15 adults, children free. Afternoon in the Quartieri Spagnoli."},
+    {d:"6–7",t:"Amalfi Coast Day Trip",desc:"Ferry from Naples port to Positano or Amalfi (~$20 return pp). Walk the coastal path, swim in the clear sea, eat fresh seafood. Stunning scenery."},
+    {d:"8",t:"Herculaneum",desc:"Better-preserved Roman town than Pompeii, less crowded. Train (30 min) + entry ~$15 adults. Amazing frescoes and intact wooden structures — kids are amazed."},
+    {d:"9",t:"Capri Island Day",desc:"Hydrofoil to Capri (~$30 return pp). Take the chairlift to Monte Solaro, see the Blue Grotto (extra ~$18), stroll the famous Piazzetta. Worth the splurge."},
+    {d:"10–11",t:"Caserta Palace",desc:"Train to Caserta (45 min) to see Italy's Versailles — the magnificent Royal Palace and vast gardens (kids can run freely). Entry ~$10 adult, kids free."},
+    {d:"12",t:"Street Food & City Walk",desc:"Deep dive into Neapolitan street food: sfogliatelle, fried pizza, cuoppo (fried seafood). Walk the ancient Spaccanapoli corridor."},
+    {d:"13",t:"Beach Day at Pozzuoli",desc:"Metro + bus to Pozzuoli beaches or Procida island (short ferry). Swimming, beach games, gelato. Very local, no tourist crowds."},
+    {d:"14",t:"Farewell & Airport",desc:"Morning espresso ritual, final pizza, buy limoncello for home. Transfer to Capodichino Airport."},
+  ],
+  costs:{flights:700,accommodation:[{n:"14 nights B&B/budget hotel (city centre)",v:840}],food:[{n:"Meals (meals are very cheap here!)",v:490}],transport:[{n:"Metro passes + trains to Pompeii/Herculaneum/Caserta",v:180}],activities:[{n:"Pompeii + Herculaneum entry",v:100},{n:"Vesuvius hike + transport",v:80},{n:"Amalfi ferry + boat",v:80},{n:"Capri day trip",v:120},{n:"Museum entries",v:60}],misc:[{n:"Shopping, snacks, tips",v:130}]},
+  visa:{eu:"No Schengen visa for EU/UK. Egyptian/other passports need Schengen tourist visa."},
+  vaccines:"No mandatory vaccines. Standard routine vaccinations recommended.",
+  weather:"April Naples: 14–21°C, warm and beautiful. Perfect timing before summer crowds arrive.",
+  currency:"Euro (€).",
+  tips:["Children under 18 (EU citizens) enter state museums FREE","Pizza is cheap — a proper Margherita costs under $5","Use the Circumvesuviana train for Pompeii & Herculaneum","Book Pompeii tickets online to skip queues","Carry cash as many local spots are cash-only"],
+},
+
+39: { /* Sri Lanka */
+  desc:"Sri Lanka is an extraordinary destination for families on a reasonable budget — ancient temples, elephant sanctuaries, lush tea plantations, and some of the world's most beautiful beaches. With a hired car+driver (~$50/day), you can see the entire cultural triangle and coastal regions. The country is incredibly family-friendly, food is delicious and cheap, and locals absolutely adore children.",
+  highlights:["UNESCO World Heritage sites","Elephant orphanage","Tea plantation visits","Tropical beaches (Mirissa/Unawatuna)","Ancient temples & forts","Spice gardens"],
+  stay:"Mix of budget guesthouses and simple beach hotels",
+  carNeeded:true,
+  itinerary:[
+    {d:"1",t:"Arrive Colombo",desc:"Land in Colombo, collect hired car+driver (pre-arranged, ~$50/day). Drive to Kandy (3h). Check into guesthouse."},
+    {d:"2",t:"Temple of the Tooth",desc:"Visit the sacred Temple of the Tooth Relic in Kandy (~$8 entry). Watch the evening puja ceremony. Explore the Royal Botanical Gardens."},
+    {d:"3",t:"Pinnawala Elephant Orphanage",desc:"Early morning drive to Pinnawala (~45min) — watch baby elephants bathing in the river. One of the most magical experiences for kids ($15 entry). Afternoon: Dambulla caves."},
+    {d:"4",t:"Sigiriya Rock Fortress",desc:"Climb the iconic Sigiriya Lion Rock (UNESCO site, ~$30 adult, $15 kids) for extraordinary views and ancient frescoes. Best before 9am to beat the heat."},
+    {d:"5",t:"Anuradhapura",desc:"Ancient ruined city (UNESCO) — vast archaeological landscape. Hire bicycles to explore. Very few tourists, utterly magical. ~$25 entry."},
+    {d:"6",t:"Tea Country: Nuwara Eliya",desc:"Drive through the spectacular Hill Country to Nuwara Eliya. Visit a tea factory, kids can pick their first tea leaves. Cooler air, beautiful scenery."},
+    {d:"7–8",t:"South Coast Beaches",desc:"Drive south to Mirissa or Unawatuna. Beautiful crescent beaches, clear warm water, sea turtles. Budget beachside guesthouses from $25/night."},
+    {d:"9",t:"Galle Fort",desc:"Explore the perfectly-preserved Dutch colonial fort town of Galle (UNESCO). Walk the ramparts, visit the lighthouse, eat excellent rice & curry."},
+    {d:"10",t:"Whale Watching",desc:"Morning whale-watching trip from Mirissa (~$25 pp) — blue whales are frequently spotted in April. Afternoon snorkelling at Jungle Beach."},
+    {d:"11",t:"Yala Safari",desc:"Optional: 3h drive to Yala National Park. Half-day jeep safari (~$60 pp total) — best leopard-spotting location in Asia, plus elephants, crocodiles."},
+    {d:"12–13",t:"Colombo & Negombo",desc:"Drive back to Colombo. Explore Pettah market, Gangaramaya Temple, and the Dutch Fort. Day at Negombo Beach. Local street food feast."},
+    {d:"14",t:"Depart Colombo",desc:"Final morning at Colombo National Museum (~$3 entry). Transfer to Bandaranaike Airport for overnight connection."},
+  ],
+  costs:{flights:1650,accommodation:[{n:"14 nights guesthouses / budget hotels",v:700}],food:[{n:"Meals (very cheap: ~$25/day for family)",v:350}],transport:[{n:"Car+driver hire 14 days (~$50/day)",v:700}],activities:[{n:"Sigiriya + Anuradhapura + Kandy entries",v:160},{n:"Elephant orphanage + tea factory",v:80},{n:"Whale watching + snorkelling",v:100},{n:"Yala safari (optional)",v:240}],misc:[{n:"Shopping, snacks, travel insurance",v:200}]},
+  visa:{eu:"eTA (Electronic Travel Authorisation) required for ALL nationalities. Apply at www.eta.gov.lk — $35 per person (valid 30 days). Apply at least 2 weeks before travel."},
+  vaccines:"Hepatitis A recommended. Typhoid recommended. Malaria risk is low in tourist areas (not required for Colombo/cultural triangle/beaches) but consult your doctor. No Yellow Fever certificate needed unless arriving from endemic country.",
+  weather:"April Sri Lanka: Hot and humid (28–33°C). Coastal areas are good. May be the end of dry season — carry sun protection.",
+  currency:"Sri Lankan Rupee (LKR). Carry USD cash for easy exchange. Cards accepted in larger hotels.",
+  tips:["Hire a driver for the full trip — saves time and stress","Book eTA at least 2 weeks ahead","Street food 'rice and curry' meals cost $1–2 per person","Negotiate all entry fees with driver","Sun protection is essential — very strong UV"],
+},
+
+36: { /* Bangkok */
+  desc:"Bangkok is one of Asia's most exciting cities for families — dazzling temples, tuk-tuk rides, amazing street food at absurdly low prices, world-class malls with indoor snow parks, and the perfect base to explore Thai beaches and floating markets. The overnight connection via Abu Dhabi adds only one extra leg but opens up an incredible Asian adventure.",
+  highlights:["Grand Palace & Emerald Buddha","Floating markets","Chatuchak Weekend Market","River boat rides","Thai cooking class","Day trips to Ayutthaya"],
+  stay:"Budget family hotel in Silom or Sukhumvit",
+  carNeeded:false,
+  itinerary:[
+    {d:"1",t:"Arrive Bangkok",desc:"Arrive, settle into hotel in Silom area. Evening walk to Asiatique night market on the Chao Phraya river — great food and entertainment for kids."},
+    {d:"2",t:"Grand Palace & Temples",desc:"Morning at the Grand Palace and Wat Phra Kaew (Emerald Buddha, ~$15 entry). Walk to Wat Pho for the giant reclining Buddha (~$5). Evening: Khaosan Road."},
+    {d:"3",t:"Floating Market Day",desc:"Early start to Damnoen Saduak floating market (2h drive, arrange with hotel ~$20 pp return). Row through canal stalls. Return via Maeklong Railway Market."},
+    {d:"4",t:"Lumphini Park & MBK",desc:"Morning in Lumphini Park (free) — kids can feed fish and spot monitor lizards. Afternoon at MBK Center mall for air-conditioned fun."},
+    {d:"5",t:"Ayutthaya Historical Park",desc:"Train/minibus to Ayutthaya (80min, ~$5 return). Rent bicycles to explore the UNESCO ruins (~$3/day). Stunning crumbling temples. Head of Buddha in tree roots."},
+    {d:"6",t:"Jim Thompson House & Cooking",desc:"Visit Jim Thompson's Thai house museum (~$5 adults, kids free). Afternoon Thai cooking class for the whole family (~$25 pp) — kids love it."},
+    {d:"7–8",t:"Kanchanaburi",desc:"Day trip to the Bridge on the River Kwai and JEATH War Museum (~2h drive). Bamboo rafting on the Kwai River, waterfall hike, overnight in riverside guesthouse (optional)."},
+    {d:"9–10",t:"Koh Samet Island",desc:"3h bus + ferry to Koh Samet — beautiful beach island with calm, clear water. Budget bungalows from $25/night. Snorkelling, sea kayaking, sunset cocktails."},
+    {d:"11",t:"Return to Bangkok & Chatuchak",desc:"Return to Bangkok. Afternoon at Chatuchak Weekend Market (if Sat/Sun) — world's largest outdoor market. Amazing street food and unusual souvenirs."},
+    {d:"12",t:"Muay Thai & Night Markets",desc:"Watch a Muay Thai bout at a local stadium (authentic, not touristy, ~$15 pp). Dinner at Or Tor Kor fresh market."},
+    {d:"13",t:"Erawan Museum & Free Time",desc:"Visit Erawan Museum (elephant statue on Hindu temple, ~$5) in Samut Prakan. Afternoon kids' choice: pool day or shopping."},
+    {d:"14",t:"Depart for Abu Dhabi",desc:"Transfer to Suvarnabhumi Airport for overnight flight back via AUH."},
+  ],
+  costs:{flights:1850,accommodation:[{n:"14 nights budget hotel/guesthouse",v:700}],food:[{n:"Meals (street food is incredible & cheap!)",v:420}],transport:[{n:"BTS/MRT passes + tuk-tuks + day trips",v:300}],activities:[{n:"Grand Palace + Wat Pho + temples",v:80},{n:"Floating market trip",v:80},{n:"Cooking class × 4",v:100},{n:"Ayutthaya + Kanchanaburi",v:60},{n:"Muay Thai + misc",v:80}],misc:[{n:"Shopping, snacks, tips, travel insurance",v:200}]},
+  visa:{eu:"Most passports get 30-day visa exemption on arrival. Egyptian passport holders require a tourist visa — apply in advance ($35 pp) or check Thai Embassy for current rules."},
+  vaccines:"Hepatitis A recommended. Typhoid recommended for rural areas. No malaria risk in Bangkok or major tourist areas. Consult your doctor. No Yellow Fever needed unless arriving from endemic country.",
+  weather:"April Bangkok: Very hot 30–38°C, humid. Stay hydrated, use sunscreen. Good swimming weather for beach days.",
+  currency:"Thai Baht (THB). ATMs everywhere, reasonable exchange rates.",
+  tips:["Never take taxis without using the meter","Tuk-tuks are for tourists — negotiate hard","Street food is safe and absolutely delicious","Download Grab app for cheap rides","Kids under 3 free on most BTS/MRT stations"],
+},
+
+40: { /* Marrakech */
+  desc:"Marrakech is a feast for the senses and one of the most colourful, exotic family destinations accessible from Egypt at a very reasonable price. Kids are fascinated by the souks, snake charmers, and Djemaa el-Fna square. Traditional riads offer incredible value — often beautifully decorated with private courtyards and rooftop terraces for less than a mediocre European hotel.",
+  highlights:["Djemaa el-Fna square","Colourful medina souks","Traditional riad stay","Atlas Mountains day trip","Camel rides","Majorelle Gardens"],
+  stay:"Family riad in the medina (~$55–80/night, breakfast included)",
+  carNeeded:false,
+  itinerary:[
+    {d:"1–2",t:"Arrive & Medina Immersion",desc:"Check into riad in the medina. First evening on Djemaa el-Fna square — food stalls, acrobats, musicians. Overwhelming in the best way possible for kids."},
+    {d:"3",t:"Souks Exploration",desc:"Guided half-day souk tour (souk guide ~$25 total). Leather tanneries, spice souk, brass souk. Bargaining is sport here. Tagine for lunch."},
+    {d:"4",t:"Majorelle Garden & Museum",desc:"Morning at Yves Saint Laurent's stunning Majorelle Garden (~$12 pp, kids under 4 free). Afternoon: Saadian Tombs and Bahia Palace."},
+    {d:"5",t:"Atlas Mountains Day Trip",desc:"Full-day tour to the Atlas Mountains (~$30 pp with guide) — visit a Berber village, hike through a valley, eat lunch with a local family. Kids love it."},
+    {d:"6",t:"Cooking Class",desc:"Morning Moroccan cooking class at a local riad ($20–25 pp) — make pastilla, couscous and mint tea. Afternoon: hammam experience (adults, ~$20 pp)."},
+    {d:"7",t:"Camel Ride & Quad Bikes",desc:"Morning camel ride on the edge of the Palmeraie (~$15 pp, 1hr). Afternoon quad biking through the Agafay Desert (from $25 pp) — thrilling for older kids."},
+    {d:"8–9",t:"Essaouira Day Trip",desc:"Bus to the coastal town of Essaouira (3h, ~$8 return pp) — blue and white fishing village, windsurfing beach, amazing fresh fish. Overnight optional."},
+    {d:"10",t:"Ourika Valley",desc:"Half-day trip to Ourika Valley and waterfalls (40min from Marrakech). Fresh mountain air, Berber markets, swimming in the river."},
+    {d:"11–12",t:"Relaxed Medina Days",desc:"Slow mornings on the riad rooftop. Explore the Jewish Mellah quarter and Chrob ou Chouf fountain. Eat at Djemaa el-Fna night market every evening."},
+    {d:"13",t:"Agafay Desert Sunset",desc:"Evening trip to the Agafay Desert glamping site for sunset and dinner under the stars (~$25 pp with transport). Stunning and unforgettable."},
+    {d:"14",t:"Last Souvenirs & Depart",desc:"Morning shopping for argan oil, leather goods, and mosaic tiles. Transfer to Marrakech-Menara Airport for overnight connection."},
+  ],
+  costs:{flights:1080,accommodation:[{n:"14 nights family riad (breakfast incl.)",v:840}],food:[{n:"Meals (cheap street food + occasional restaurant)",v:420}],transport:[{n:"Taxis + day trip transfers",v:200}],activities:[{n:"Majorelle + Bahia Palace + Tombs",v:100},{n:"Atlas Mountains day trip",v:120},{n:"Cooking class + hammam",v:120},{n:"Camel + quad bikes + desert",v:140},{n:"Essaouira + Ourika",v:80}],misc:[{n:"Shopping, spices, argan oil",v:200}]},
+  visa:{eu:"Visa on arrival or visa-free for many nationalities (EU, UK, US). Egyptian passport holders should check current Moroccan visa policy — typically requires advance application. Always verify before booking."},
+  vaccines:"Hepatitis A recommended. Typhoid recommended. Rabies vaccination worth considering (especially with children, due to stray dogs/cats). No Yellow Fever needed. Consult your doctor.",
+  weather:"April Marrakech: 19–28°C, sunny and pleasant. Perfect time to visit before summer heat becomes intense.",
+  currency:"Moroccan Dirham (MAD). Cash is king in the medina — bring plenty.",
+  tips:["Always negotiate in the souks — start at 30% of asking price","Drink only bottled water","Riads include breakfast — saves money","Get a local SIM card at the airport","Women should dress modestly in the medina"],
+},
+
+45: { /* Cyprus Larnaca */
+  desc:"Cyprus is a superb value beach destination for budget families — warm Mediterranean climate in April, stunning archaeological sites, car-friendly roads, and excellent self-catering apartments that make feeding a family affordable. Flying via Vienna adds minimal cost. With 2 weeks, you can easily cover the whole island: ancient ruins, mountain villages, and multiple beach resorts.",
+  highlights:["Crystal-clear Mediterranean beaches","Aphrodite's birthplace (Petra tou Romiou)","Troodos Mountains","Paphos mosaics (UNESCO)","Ayia Napa beaches","Kyrenia harbour (North Cyprus)"],
+  stay:"Self-catering apartment or budget hotel near the beach",
+  carNeeded:true,
+  itinerary:[
+    {d:"1",t:"Arrive Larnaca",desc:"Arrive Larnaca Airport. Pick up hire car (~$28/day). Check into self-catering apartment near Mackenzie Beach. Evening seafood meze dinner on the marina."},
+    {d:"2",t:"Larnaca & Salt Lake",desc:"Explore Larnaca — Hala Sultan Tekke mosque (on the salt lake, free), Larnaca Fort (~$3), and Finikoudes promenade. Flamingos on the salt lake in April!"},
+    {d:"3–4",t:"Limassol & Curium",desc:"Drive to Limassol (1h). Visit ancient Curium (Kourion) amphitheatre — stunning clifftop Roman ruins with sea views (~$5 pp). Limassol Castle museum. Beach afternoon."},
+    {d:"5",t:"Aphrodite's Birthplace",desc:"Drive to Petra tou Romiou — the legendary birthplace of Aphrodite, where a large rock rises from the sea. Absolutely beautiful. Free to visit. Photo stop essential."},
+    {d:"6",t:"Paphos & UNESCO Mosaics",desc:"Full day in Paphos. UNESCO mosaic floors at the Archaeological Park (~$8 pp) — extraordinarily well-preserved Roman floors depicting Greek mythology. Paphos Castle."},
+    {d:"7",t:"Troodos Mountains",desc:"Drive up to Troodos Mountains — painted Byzantine churches (UNESCO), monastery visits, cool mountain air. Hike the Caledonia Falls trail (easy, kids love it)."},
+    {d:"8",t:"Mountain Villages",desc:"Explore the beautiful wine villages of Omodos and Lefkara — traditional lace, local wines, cobblestone alleys. Lunch at a taverna. Back to the coast for sunset."},
+    {d:"9–10",t:"Ayia Napa",desc:"Drive to Ayia Napa (family-friendly in April, before party season). Stunning beach caves (Cape Greco sea caves), kayaking, snorkelling. Blue Flag beaches at Nissi Bay."},
+    {d:"11",t:"Protaras & Fig Tree Bay",desc:"Protaras is home to Fig Tree Bay — one of the most beautiful beaches in the Mediterranean. Calm, crystal clear, shallow water perfect for kids."},
+    {d:"12",t:"Nicosia Capital",desc:"Drive to Nicosia — the world's last divided capital. Cross the buffer zone on foot for a fascinating experience. Laiki Geitonia neighbourhood for lunch."},
+    {d:"13",t:"Slow Beach Day",desc:"Full day at Coral Bay near Paphos or any favourite beach. Hire sun loungers (~$5 each), water sports, final gelato sessions."},
+    {d:"14",t:"Larnaca & Depart",desc:"Return to Larnaca. Final swim at Mackenzie Beach, return hire car, fly home via Vienna."},
+  ],
+  costs:{flights:890,accommodation:[{n:"14 nights self-catering apartment (2BR)",v:1120}],food:[{n:"Self-catering + eat out every 2-3 days",v:630}],transport:[{n:"Car hire 14 days ($28/day)",v:392}],activities:[{n:"Curium, Paphos mosaics, Nicosia",v:80},{n:"Snorkelling, kayaking, water sports",v:120},{n:"Misc entry fees & guided tours",v:60}],misc:[{n:"Shopping, fuel, tips",v:130}]},
+  visa:{eu:"No visa required for EU/UK/most Western passports (EU territory). Egyptian passport holders: Cyprus is EU — Schengen rules apply, tourist visa required in advance."},
+  vaccines:"No mandatory vaccines. Routine vaccinations recommended.",
+  weather:"April Cyprus: 20–24°C, very pleasant. Sea is warming up (19–21°C). Perfect beach weather.",
+  currency:"Euro (€). Cards accepted everywhere.",
+  tips:["Hire a car — public transport is limited outside Nicosia","Self-catering apartments are great value vs hotels","Book the car well in advance for April deals","Beaches are free — avoid paying resort entrance fees","April is perfect timing: no crowds, warm, green hills"],
+},
+
+15: { /* Tenerife */
+  desc:"Tenerife is a family holiday classic — reliable sunshine, world-class water parks, dramatic volcanic landscapes, whale watching, and sandy beaches. As Spain's largest Canary Island, it's EU-standard safety and infrastructure with an affordable price tag, especially if you book a self-catering apartment. The mix of beach relaxation and adventure activities (Teide National Park) makes it ideal for families with kids aged 10–12.",
+  highlights:["Teide National Park (UNESCO)","Water parks (Siam Park)","Whale & dolphin watching","Loro Parque zoo","Sandy beaches: Las Américas, El Médano","Volcanic hiking"],
+  stay:"Self-catering apartment in Los Cristianos or Las Américas",
+  carNeeded:true,
+  itinerary:[
+    {d:"1",t:"Arrive Tenerife South",desc:"Land at TFS airport, pick up hire car. Check into apartment in Los Cristianos. Evening walk on the promenade, tapas dinner."},
+    {d:"2",t:"Teide National Park",desc:"Drive up to Mount Teide — Spain's highest peak, incredible volcanic lunar landscape (UNESCO). Cable car up (~$30 pp) or hike if kids are up for it. Free entry to park."},
+    {d:"3",t:"Siam Park Water Park",desc:"A full day at Siam Park — voted world's best water park multiple times. Incredible slides, wave pool, lazy river. Tickets ~$40 adult / $28 child (book online)."},
+    {d:"4",t:"Loro Parque Zoo",desc:"Tenerife's famous zoo and animal park (~$40 adult / $30 child) — orcas, gorillas, penguins, tigers. A fantastic full day for kids. Book online for discount."},
+    {d:"5",t:"Whale & Dolphin Watching",desc:"Morning boat tour to see pilot whales and bottlenose dolphins (~$35 pp) — almost guaranteed sightings as Tenerife waters are one of the best whale habitats in the world."},
+    {d:"6–7",t:"Beach Days in the South",desc:"Lazy days at Las Vistas beach or Playa de Los Cristianos. Build sandcastles, swim, hire pedal boats (~$15/hr). Evening ice cream on the promenade."},
+    {d:"8",t:"Masca Valley Hike",desc:"Drive to the dramatic Masca village in the Teno Mountains. Hike down the gorge to the sea (3h, moderate difficulty). Boat back ($15). Stunning scenery."},
+    {d:"9",t:"Anaga Rural Park",desc:"Drive north to Anaga — ancient laurisilva cloud forest. Easy family hikes through misty green jungle. Completely different landscape from the south."},
+    {d:"10",t:"Santa Cruz & La Laguna",desc:"Visit the capital Santa Cruz (free museums, great tapas bars). Drive to the UNESCO colonial town of La Laguna — beautiful architecture."},
+    {d:"11",t:"El Médano Wind & Kite",desc:"Drive to El Médano — the windsurfing capital. Beach with constant breeze, excellent kite-flying, and the most natural-looking beach in Tenerife."},
+    {d:"12",t:"Icod de los Vinos",desc:"Visit the 1,000-year-old Dragon Tree (Drago Milenario) in Icod de los Vinos — one of the oldest trees on Earth. Tiny local town with excellent local wine."},
+    {d:"13",t:"Relaxed Pool & Beach Day",desc:"Final full day relaxing at apartment pool or favourite beach. Evening: special dinner at a seafood restaurant."},
+    {d:"14",t:"Depart Tenerife South",desc:"Return hire car, fly to Milan and then back to SSH."},
+  ],
+  costs:{flights:1100,accommodation:[{n:"14 nights self-catering apartment",v:1260}],food:[{n:"Self-catering + restaurants (moderate cost)",v:700}],transport:[{n:"Car hire 14 days ($35/day)",v:490}],activities:[{n:"Siam Park × 4",v:136},{n:"Loro Parque × 4",v:140},{n:"Whale watching × 4",v:140},{n:"Teide cable car × 4",v:120},{n:"Masca hike boat + misc",v:80}],misc:[{n:"Shopping, snacks, tips",v:160}]},
+  visa:{eu:"No visa required — Canary Islands are EU territory (Spain). All standard EU entry rules apply."},
+  vaccines:"No mandatory vaccines.",
+  weather:"April Tenerife: 21–25°C, mostly sunny. South of island is always warm. Perfect family holiday conditions.",
+  currency:"Euro (€).",
+  tips:["Book Siam Park and Loro Parque online — cheaper and skip queues","South of the island (Los Cristianos area) has the best weather","Hire a car for the first week at least","April is shoulder season — much cheaper and less crowded","Self-catering saves significant money vs eating out every day"],
+},
+
+47: { /* Sofia */
+  desc:"Sofia is Eastern Europe's best-kept secret and the absolute best value destination for a budget family holiday. Bulgaria has the lowest cost of living in the EU — a full restaurant meal costs $5–10, accommodation is incredibly cheap, and there is a surprising amount of interesting history, beautiful mountain nature, and excellent infrastructure. Great for families who want culture without breaking the bank.",
+  highlights:["Alexander Nevsky Cathedral","Sofia History Museum","Vitosha Mountain (just 30 min away)","Rila Monastery day trip","Seven Rila Lakes hike","Bulgaria's cheap and hearty food"],
+  stay:"3★ family hotel or Airbnb near the centre",
+  carNeeded:false,
+  itinerary:[
+    {d:"1–2",t:"Arrive & City Walk",desc:"Arrive via Naples (overnight). Explore Sofia on foot — Alexander Nevsky Cathedral (free), National Museum of History, Serdica Roman ruins (free, open-air)."},
+    {d:"3",t:"Vitosha Mountain",desc:"Metro to the foot of Vitosha mountain (30 min) then hike through forest to the Zlatni Mostove (Golden Bridges) — ancient stone rivers, great picnic spot. Free!"},
+    {d:"4",t:"Earth and Man Museum",desc:"Sofia's natural history museum — brilliant for kids, with dinosaur exhibits, crystals, and geological wonders (~$5 pp). Afternoon at the National Palace of Culture."},
+    {d:"5",t:"Rila Monastery Day Trip",desc:"Bus to Rila Monastery (UNESCO, 2h each way, ~$10 return pp) — one of the most beautiful monasteries in Eastern Europe, set in mountain pines. Extraordinary frescoes."},
+    {d:"6",t:"Seven Rila Lakes Hike",desc:"Chairlift up to the Seven Rila Lakes (the most popular hike in Bulgaria, stunning alpine glacial lakes). Full day trip, moderate trail, kids do it easily (~$20 pp total)."},
+    {d:"7",t:"Plovdiv Day Trip",desc:"Train to Plovdiv (2h, ~$6 return pp) — Bulgaria's second city and former European Capital of Culture. Beautiful Old Town, excellent street art, Roman amphitheatre. Very low cost."},
+    {d:"8",t:"National History Museum",desc:"Best history museum in Bulgaria (~$3 pp) — fascinating Thracian gold treasures and timeline of Bulgarian civilisation. Afternoon: free Sofia street art tour."},
+    {d:"9",t:"Boyana Church & National Gallery",desc:"Visit Boyana Church (UNESCO, ~$5 pp) with extraordinary 13th-century frescoes. National Art Gallery (free on Sundays). Kids love the surrounding park."},
+    {d:"10",t:"Koprivshtitsa",desc:"Day trip to the beautifully preserved 19th-century revival town of Koprivshtitsa (2h bus, ~$5 pp) — traditional Bulgarian architecture, cobblestone streets, folk museum."},
+    {d:"11–12",t:"Bulgarian Food & Wellness",desc:"Traditional Bulgarian food days: try banitsa, shopska salata, and kavarma. Visit a banya (Bulgarian bathhouse). Very cheap, very local. Evening folk dance show (~$15 pp)."},
+    {d:"13",t:"Horseback Riding",desc:"Half-day horse trekking in the Vitosha foothills (~$20 pp for 2 hours) — most riding schools welcome kids aged 10+. Stunning views of Sofia and the mountains."},
+    {d:"14",t:"Final Shopping & Depart",desc:"Browse the Ladies' Market for cheap souvenirs, rose oil, and natural cosmetics. Evening flight to Naples and then home to SSH."},
+  ],
+  costs:{flights:860,accommodation:[{n:"14 nights 3★ hotel",v:700}],food:[{n:"Meals (Eastern Europe prices — very cheap!)",v:420}],transport:[{n:"Metro + buses + day trips",v:160}],activities:[{n:"Rila Monastery + Seven Lakes",v:120},{n:"Plovdiv + Koprivshtitsa trips",v:60},{n:"Museums + Boyana Church",v:60},{n:"Horse riding + folk show",v:140}],misc:[{n:"Shopping, snacks, tips",v:100}]},
+  visa:{eu:"Bulgaria is an EU member but uses Lev (not Euro). No Schengen visa needed for EU/UK. Note: Bulgaria joined Schengen in 2024. Egyptian passport holders need a Bulgarian/Schengen tourist visa."},
+  vaccines:"No mandatory vaccines. Routine vaccinations recommended. Tick-borne encephalitis vaccination recommended if hiking in forested areas (consult your doctor).",
+  weather:"April Sofia: 12–18°C, fresh mountain air. Can be cold in the mountains — bring layers and warm jackets for Vitosha/Rila trips.",
+  currency:"Bulgarian Lev (BGN). 1 EUR ≈ 1.96 BGN. Cards accepted in cities; carry some cash for villages.",
+  tips:["Everything is cheaper than Western Europe — budget $30/day for family meals","Book Rila Monastery trips via the bus station (cheapest)","Sofia is extremely safe and very walkable","Download Sofia metro app for easy navigation","Vitosha Mountain is completely free and 30 minutes from the centre"],
+},
+};
+
+/* ═══════════════════════════════════════════════════
+   HELPER UTILITIES
+═══════════════════════════════════════════════════ */
+function estimateTotalCost(d) {
+  const det = DETAILS[d.id];
+  if (det) {
+    const c = det.costs;
+    let total = c.flights || d.flightPrice;
+    for (const arr of [c.accommodation,c.food,c.transport,c.activities,c.misc]) {
+      if (arr) arr.forEach(x => total += x.v);
+    }
+    return total;
+  }
+  // estimate for non-detailed destinations
+  const fp = d.flightPrice;
+  let base;
+  if (fp < 600) base = fp + 2400;
+  else if (fp < 900) base = fp + 2200;
+  else if (fp < 1200) base = fp + 2500;
+  else if (fp < 1600) base = fp + 2800;
+  else base = fp + 2200;
+  return base;
+}
+
+function catColor(cat){
+  if(cat.startsWith('Direct')) return 'badge-direct';
+  if(cat.startsWith('Exotic')) return 'badge-exotic';
+  return 'badge-hidden';
+}
+
+function catEmoji(cat){
+  if(cat.startsWith('Direct')) return '✈';
+  if(cat.startsWith('Exotic')) return '🌴';
+  return '🗺';
+}
+
+function budgetLabel(total){
+  if(total < 2600) return {lbl:'Budget Pick 🟢',color:'#52c788',pct:30};
+  if(total < 3200) return {lbl:'Good Value 🔵',color:'#4ecdc4',pct:55};
+  if(total < 4000) return {lbl:'Mid-Range 🟡',color:'#f5a623',pct:75};
+  return {lbl:'Splurge 🟠',color:'#e07a5f',pct:95};
+}
+
+/* ═══════════════════════════════════════════════════
+   RENDER CARDS
+═══════════════════════════════════════════════════ */
+let currentCat = 'all';
+let currentSearch = '';
+
+function renderCards(){
+  const grid = document.getElementById('destGrid');
+  const empty = document.getElementById('emptyState');
+  const countEl = document.getElementById('resultCount');
+
+  const filtered = DESTINATIONS.filter(d => {
+    const catMatch = currentCat === 'all' || d.cat === currentCat;
+    const search = currentSearch.toLowerCase();
+    const searchMatch = !search ||
+      d.name.toLowerCase().includes(search) ||
+      d.country.toLowerCase().includes(search) ||
+      d.cat.toLowerCase().includes(search) ||
+      d.code.toLowerCase().includes(search);
+    return catMatch && searchMatch;
+  });
+
+  countEl.textContent = filtered.length;
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  grid.innerHTML = filtered.map(d => {
+    const total = estimateTotalCost(d);
+    const budget = budgetLabel(total);
+    const hasDetail = !!DETAILS[d.id];
+    return `
+<div class="dest-card fade-in" onclick="openModal(${d.id})">
+  <div class="card-img-wrap">
+    <img class="card-img" src="${d.img}" alt="${d.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&q=70'"/>
+    <div class="card-img-overlay"></div>
+    <div class="card-cat-badge ${catColor(d.cat)}">${catEmoji(d.cat)} ${d.cat}</div>
+    <div class="card-price-badge ${catColor(d.cat)}">${d.flightPrice === 0 ? '' : '$'+d.flightPrice} ✈</div>
+  </div>
+  <div class="card-body">
+    <div class="card-num">#${d.id} · ${d.code}</div>
+    <div class="card-name">${d.name}, ${d.country}</div>
+    <div class="card-route">${d.dates}<br/>${d.outbound}</div>
+    <div class="card-footer">
+      <div class="card-flight-price">
+        $${d.flightPrice.toLocaleString()}
+        <small>flights only</small>
+      </div>
+      <div class="card-total">
+        <div class="t-lbl">Est. Total</div>
+        <div class="t-val">~$${total.toLocaleString()}</div>
+      </div>
+    </div>
+    <div class="budget-meter">
+      <div class="budget-meter-fill" style="width:${budget.pct}%;background:${budget.color}"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.4rem">
+      <span style="font-size:.7rem;color:${budget.color}">${budget.lbl}</span>
+      ${hasDetail ? '<span style="font-size:.68rem;background:rgba(245,166,35,0.15);color:#f5a623;border:1px solid rgba(245,166,35,0.3);border-radius:4px;padding:.1rem .4rem">Full details ✦</span>' : '<span style="font-size:.68rem;color:#8892a4">Est. data</span>'}
+    </div>
+  </div>
+</div>`;
+  }).join('');
+
+  // Trigger animations
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.fade-in').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), i * 40);
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════════════
+   MODAL
+═══════════════════════════════════════════════════ */
+function openModal(id){
+  const d = DESTINATIONS.find(x => x.id === id);
+  if(!d) return;
+  const det = DETAILS[id];
+  document.getElementById('modalImg').src = d.img;
+  document.getElementById('modalCat').textContent = catEmoji(d.cat) + ' ' + d.cat;
+  document.getElementById('modalTitle').textContent = d.name + ', ' + d.country;
+  document.getElementById('modalSubtitle').textContent = d.dates + ' · ' + d.outbound;
+  const total = estimateTotalCost(d);
+  buildOverviewTab(d, det, total);
+  buildItineraryTab(d, det);
+  buildCostsTab(d, det, total);
+  buildPracticalTab(d, det);
+  // Reset to first tab
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn')[0].classList.add('active');
+  document.getElementById('tab-overview').classList.add('active');
+  const overlay = document.getElementById('modalOverlay');
+  overlay.classList.add('open');
+  overlay.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e){
+  if(e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+function closeModalDirect(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') closeModalDirect();
+});
+
+function switchTab(name, btn){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+/* ── OVERVIEW TAB ── */
+function buildOverviewTab(d, det, total){
+  const el = document.getElementById('tab-overview');
+  if(!det){
+    el.innerHTML = `
+      <div class="overview-grid">
+        <div class="ov-box">
+          <h4>Flight Details</h4>
+          <div class="ov-row"><span>Outbound</span><span>${d.outbound}</span></div>
+          <div class="ov-row"><span>Return</span><span>${d.ret}</span></div>
+          <div class="ov-row"><span>Category</span><span>${d.cat}</span></div>
+          <div class="ov-row"><span>Stay Duration</span><span>${d.dates}</span></div>
+        </div>
+        <div class="ov-box">
+          <h4>Cost Summary</h4>
+          <div class="ov-row"><span>Flights (family)</span><span>$${d.flightPrice.toLocaleString()}</span></div>
+          <div class="ov-row"><span>Estimated Total</span><span>~$${total.toLocaleString()}</span></div>
+          <div class="ov-row"><span>Per Person</span><span>~$${Math.round(total/4).toLocaleString()}</span></div>
+          <div class="ov-row"><span>Budget Rating</span><span>${budgetLabel(total).lbl}</span></div>
+        </div>
+      </div>
+      <div class="info-box">💡 Full itinerary and detailed costs are available for featured destinations. General pricing estimates are shown for this destination based on regional averages for a family of 4.</div>`;
+    return;
+  }
+  el.innerHTML = `
+    <div style="margin-bottom:1.5rem">
+      <p class="desc-text">${det.desc}</p>
+      <div class="highlights">${det.highlights.map(h=>`<span class="highlight">${h}</span>`).join('')}</div>
+    </div>
+    <div class="overview-grid">
+      <div class="ov-box">
+        <h4>Flight Details</h4>
+        <div class="ov-row"><span>Outbound</span><span>${d.outbound}</span></div>
+        <div class="ov-row"><span>Return</span><span>${d.ret}</span></div>
+        <div class="ov-row"><span>Duration</span><span>${d.dates}</span></div>
+        <div class="ov-row"><span>Type</span><span>${d.cat}</span></div>
+      </div>
+      <div class="ov-box">
+        <h4>Quick Summary</h4>
+        <div class="ov-row"><span>Flight Cost (family)</span><span>$${d.flightPrice.toLocaleString()}</span></div>
+        <div class="ov-row"><span>All-in Estimate</span><span><b>~$${total.toLocaleString()}</b></span></div>
+        <div class="ov-row"><span>Per Person</span><span>~$${Math.round(total/4).toLocaleString()}</span></div>
+        <div class="ov-row"><span>Car Needed?</span><span>${det.carNeeded?'✅ Yes — recommended':'🚶 No — walkable/transit'}</span></div>
+        <div class="ov-row"><span>Stay Type</span><span>${det.stay}</span></div>
+      </div>
+    </div>`;
+}
+
+/* ── ITINERARY TAB ── */
+function buildItineraryTab(d, det){
+  const el = document.getElementById('tab-itinerary');
+  if(!det){
+    el.innerHTML = `<div class="info-box">Full day-by-day itinerary coming soon for ${d.name}. The 14-day detailed breakdown covers accommodation, activities, and local tips — available for featured destinations.</div>`;
+    return;
+  }
+  el.innerHTML = `<div class="itinerary">${det.itinerary.map(day => `
+    <div class="day-row">
+      <div class="day-num">
+        <small>Day</small>${day.d}
+      </div>
+      <div class="day-content">
+        <h4>${day.t}</h4>
+        <p>${day.desc}</p>
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+/* ── COSTS TAB ── */
+function buildCostsTab(d, det, total){
+  const el = document.getElementById('tab-costs');
+  if(!det){
+    el.innerHTML = `
+      <div class="cost-summary">
+        <span class="cost-total">~$${total.toLocaleString()}</span>
+        <div class="cost-total-lbl">Estimated Total for Family of 4 · 14 nights</div>
+        <div class="cost-pp">Approx. <b>$${Math.round(total/4).toLocaleString()}</b> per person</div>
+      </div>
+      <div class="cost-note">
+        <b>Estimate breakdown (approximate):</b><br/>
+        ✈ Flights: $${d.flightPrice.toLocaleString()} · 🏨 Accommodation: ~$${Math.round(total*0.35).toLocaleString()} · 🍽 Food: ~$${Math.round(total*0.22).toLocaleString()} · 🚌 Transport: ~$${Math.round(total*0.1).toLocaleString()} · 🎭 Activities: ~$${Math.round(total*0.12).toLocaleString()} · 🛍 Misc: ~$${Math.round(total*0.06).toLocaleString()}
+      </div>`;
+    return;
+  }
+  const c = det.costs;
+  function renderSection(title, emoji, items){
+    if(!items || !items.length) return '';
+    const sub = items.reduce((s,x)=>s+x.v,0);
+    return items.map(item=>`<tr><td>${emoji} ${item.n}</td><td>$${item.v.toLocaleString()}</td></tr>`).join('');
+  }
+  let rows = '';
+  rows += `<tr><td><b>✈ Flights (family of 4)</b></td><td>$${c.flights.toLocaleString()}</td></tr>`;
+  if(c.accommodation) rows += renderSection('Accommodation','🏨',c.accommodation);
+  if(c.food) rows += renderSection('Food','🍽',c.food);
+  if(c.transport) rows += renderSection('Transport','🚌',c.transport);
+  if(c.activities) rows += renderSection('Activities','🎭',c.activities);
+  if(c.misc) rows += renderSection('Misc','🛍',c.misc);
+
+  el.innerHTML = `
+    <div class="cost-summary">
+      <span class="cost-total">~$${total.toLocaleString()}</span>
+      <div class="cost-total-lbl">Estimated Total for Family of 4 · 14 nights</div>
+      <div class="cost-pp">Approx. <b>$${Math.round(total/4).toLocaleString()}</b> per person</div>
+    </div>
+    <table class="cost-table">
+      <thead><tr><th>Item</th><th>Cost (USD)</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr class="total-row"><td>TOTAL ESTIMATE</td><td>~$${total.toLocaleString()}</td></tr></tfoot>
+    </table>
+    <div class="cost-note">
+      <b>💡 Budget tips for ${d.name}:</b><br/>
+      ${det.tips.map(t=>`• ${t}`).join('<br/>')}
+    </div>`;
+}
+
+/* ── PRACTICAL TAB ── */
+function buildPracticalTab(d, det){
+  const el = document.getElementById('tab-practical');
+  if(!det){
+    el.innerHTML = `<div class="info-box">Check official government travel advisories for ${d.name}. Visa and health requirements depend on your nationality and change frequently. Always verify with your local embassy before booking.</div>`;
+    return;
+  }
+  const total = estimateTotalCost(d);
+  el.innerHTML = `
+    <div class="practical-grid">
+      <div class="prac-card">
+        <h4>🛂 Visa Requirements</h4>
+        <p>${det.visa.eu}</p>
+        ${det.visa.eu.includes('required') || det.visa.eu.includes('Required') ? '<p class="visa-req">⚠️ Verify with your local embassy before booking</p>' : '<p class="visa-ok">✅ Generally straightforward for common passports</p>'}
+      </div>
+      <div class="prac-card">
+        <h4>💉 Health & Vaccinations</h4>
+        <p>${det.vaccines}</p>
+        <p style="color:#f5a623;font-size:.78rem;margin-top:.5rem">Always consult your doctor 6–8 weeks before travel for personalised advice.</p>
+      </div>
+      <div class="prac-card">
+        <h4>🌤 Weather (April)</h4>
+        <p>${det.weather}</p>
+      </div>
+      <div class="prac-card">
+        <h4>💰 Currency & Payments</h4>
+        <p>${det.currency}</p>
+      </div>
+    </div>
+    <div class="prac-card" style="margin-top:1rem">
+      <h4>🎒 Top Tips for Your Family</h4>
+      <ul>${det.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+    </div>
+    <div class="info-box" style="margin-top:1rem">
+      ℹ️ <b>Travelling from Sharm El-Sheikh (SSH) · Family of 4 · Ages 10 & 12</b><br/>
+      Keep passports valid for at least 6 months beyond your return date. Kids aged 10 & 12 may require parental consent letters for some destinations if travelling without both parents. Check individual airline baggage policies for the specific routes shown.
+    </div>`;
+}
+
+/* ═══════════════════════════════════════════════════
+   CONTROLS
+═══════════════════════════════════════════════════ */
+document.getElementById('filters').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if(!btn) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentCat = btn.dataset.cat;
+  renderCards();
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  currentSearch = e.target.value;
+  renderCards();
+});
+
+/* ═══════════════════════════════════════════════════
+   STARS
+═══════════════════════════════════════════════════ */
+function createStars(){
+  const container = document.getElementById('stars');
+  for(let i=0;i<80;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random()*2.5+0.5;
+    s.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      width:${size}px;height:${size}px;
+      --d:${2+Math.random()*4}s;
+      --delay:${Math.random()*4}s;
+      opacity:${Math.random()*0.7+0.1};
+    `;
+    container.appendChild(s);
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   INTERSECTION OBSERVER (fade in cards)
+═══════════════════════════════════════════════════ */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.1});
+function observeCards(){
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}
+
+/* ═══════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════ */
+createStars();
+renderCards();
+setTimeout(observeCards, 100);
+</script>
+</body>
+</html>
